@@ -1,0 +1,19 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "shadowbook-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Shared domain types of Shadowbook, a local paper exchange that mirrors Hyperliquid"
+
+[lib]
+name = "sb_core"
+
+[dependencies]
+rust_decimal = { version = "1.43.0", features = ["serde-with-str"] }
+serde = { version = "1.0.229", features = ["derive"] }
+
+[lints]
+workspace = true

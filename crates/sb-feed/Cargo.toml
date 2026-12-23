@@ -1,0 +1,32 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "shadowbook-feed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Hyperliquid's public mainnet market data as a stream of events, for Shadowbook"
+
+[lib]
+name = "sb_feed"
+
+[dependencies]
+flate2 = "1.1.10"
+futures-util = "0.3.34"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
+rust_decimal = "1.43.0"
+sb-core = { package = "shadowbook-core", version = "0.1.2", path = "../sb-core" }
+sb-types = { package = "shadowbook-types", version = "0.1.2", path = "../sb-types" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+tokio = { version = "1.54.1", features = ["rt", "rt-multi-thread", "macros", "sync", "time", "net"] }
+tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"] }
+tracing = "0.1.44"
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["io-util", "test-util"] }

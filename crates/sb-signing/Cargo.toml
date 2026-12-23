@@ -1,0 +1,22 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "shadowbook-signing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Hyperliquid L1 and user-signed action signatures, as Shadowbook checks them"
+
+[lib]
+name = "sb_signing"
+
+[dependencies]
+k256 = { version = "0.14.0", default-features = false, features = ["ecdsa", "std"] }
+serde = "1.0.229"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+sha3 = "0.12.0"
+thiserror = "2.0.21"
+
+[lints]
+workspace = true
